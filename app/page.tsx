@@ -144,14 +144,16 @@ export default function Home() {
     if (!dinner.place || Number(average) <= 0 || !guests.length || !hosts.length) return setNotice("请填写地点、至少一项费用预算、对方人员和我方人员后再生成。");
     setWorking(true);
     try {
-      const approvalGuestSlots = ["李  龙   山东义弘普润机械制造有限公司总经理", "梁新闻   山东义弘普润机械制造有限公司业务经理", "刘连泉   山东义弘普润机械制造有限公司业务经理", "王  芳   山东义弘普润机械制造有限公司业务经理"];
+      const approvalGuestSlots = ["{{guest_1}}", "{{guest_2}}"];
       const approvalReplacements: Array<[string, string]> = [
-        ["罗灵", dinner.contact], ["18939959441", dinner.phone], ["2026.05.22", fileDate(dinner.date)], ["花家怡园王府井店", dinner.place],
-        ["1500元", `${average}元`],
+        ["{{contact}}", [dinner.contact, dinner.phone].filter(Boolean).join(" ")], ["{{date}}", fileDate(dinner.date)], ["{{place}}", dinner.place],
+        ["{{total}}", `${average}元`],
       ];
-      approvalGuestSlots.forEach((slot, index) => approvalReplacements.push([slot, guests[index] ? [guests[index].name, guests[index].company, guests[index].title].filter(Boolean).join(" ") : ""]));
       const budgetRows = budgetCategories.map((item) => ({ templateLabel: item.templateLabel, ...dinner.budgets[item.key], averageBase: item.key === "酒水" ? dinner.budgets["商务宴请"].quantity : undefined }));
-      const approval = await makeWord("/templates/business-entertainment-approval.docx", approvalReplacements, "商务招待审批表.docx", budgetRows, (doc) => { fillParticipantParagraphs(doc, approvalGuestSlots, guests); fillParticipantParagraphs(doc, ["罗  灵   绿创投公司工作人员"], hosts); });
+      const approval = await makeWord("/templates/business-entertainment-approval.docx", approvalReplacements, "商务招待审批表.docx", budgetRows, (doc) => {
+        fillParticipantParagraphs(doc, approvalGuestSlots, guests);
+        fillParticipantParagraphs(doc, ["{{host_1}}", "{{host_2}}"], hosts);
+      });
       const guestSlots = ["付子钊 上海鑫驰石化 财务总监", "林  浩 上海鑫驰石化", "翁绪成 上海鑫驰石化", "陈  丹 上海鑫驰石化"];
       const hostSlots = ["岑德智 绿创投资公司总经理", "罗惟扬 绿创投资公司工作人员"];
       const guestCompany = guests[0].company || "对方单位";
