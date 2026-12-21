@@ -1,5 +1,5 @@
-const CACHE = 'gongwen-app-67201a68fed625c1';
-const FILES = ["./assets/index-DE2m4CBX.css","./assets/index-DI6OTyN7.js","./icon-192.png","./icon-512.png","./index.html","./manifest.webmanifest"];
+const CACHE = 'gongwen-app-cf78153d327e0260';
+const FILES = ["./assets/index-Cj0cNCEe.js","./assets/index-DE2m4CBX.css","./icon-192.png","./icon-512.png","./index.html","./manifest.webmanifest"];
 const scope = self.registration.scope;
 const resources = new Set(FILES.map(f => new URL(f,scope).href));
 self.addEventListener('install', event => {
