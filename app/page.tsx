@@ -150,9 +150,13 @@ export default function Home() {
         ["{{total}}", `${average}元`],
       ];
       const budgetRows = budgetCategories.map((item) => ({ templateLabel: item.templateLabel, ...dinner.budgets[item.key], averageBase: item.key === "酒水" ? dinner.budgets["商务宴请"].quantity : undefined }));
-      const approval = await makeWord("/templates/business-entertainment-approval.docx", approvalReplacements, "商务招待审批表.docx", budgetRows, (doc) => {
+      const approval = await makeWord("/templates/business-entertainment-approval-v3.docx", approvalReplacements, "商务招待审批表.docx", budgetRows, (doc) => {
         fillParticipantParagraphs(doc, approvalGuestSlots, guests);
         fillParticipantParagraphs(doc, ["{{host_1}}", "{{host_2}}"], hosts);
+        const unresolvedSlots = /\{\{(?:contact|date|place|total|guest_[12]|host_[12])\}\}/;
+        if (unresolvedSlots.test(doc.documentElement.textContent ?? "")) {
+          throw new Error("审批表模板未填充完整，请刷新网页后重试。");
+        }
       });
       const guestSlots = ["付子钊 上海鑫驰石化 财务总监", "林  浩 上海鑫驰石化", "翁绪成 上海鑫驰石化", "陈  丹 上海鑫驰石化"];
       const hostSlots = ["岑德智 绿创投资公司总经理", "罗惟扬 绿创投资公司工作人员"];
