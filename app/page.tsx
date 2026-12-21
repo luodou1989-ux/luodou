@@ -72,8 +72,10 @@ function replaceWordParagraphs(xml: string, replacements: Array<[string, string]
     const active = Number(line.amount || 0) > 0;
     setCellText(cells[1], `${line.templateLabel}是${active ? "☑否□" : "□否☑"}`, doc);
     const averageBase = line.averageBase || line.quantity;
-    setCellText(cells[3], line.quantity, doc); setCellText(cells[4], money(line.amount), doc);
-    setCellText(cells[5], averageBase && Number(averageBase) ? money(String(Number(line.amount || 0) / Number(averageBase))) : "", doc);
+    const hasAmount = line.amount.trim() !== "";
+    setCellText(cells[3], line.quantity, doc);
+    setCellText(cells[4], hasAmount ? money(line.amount) : "", doc);
+    setCellText(cells[5], hasAmount && Number(averageBase) ? money(String(Number(line.amount) / Number(averageBase))) : "", doc);
   });
   return new XMLSerializer().serializeToString(doc);
 }
